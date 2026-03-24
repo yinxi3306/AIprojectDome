@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>远端模拟日志</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>远端服务器日志（本地模拟）</h1>
+      <p id="log-root" class="muted"></p>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="toolbar">
+          <button type="button" id="btn-refresh-list">刷新列表</button>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+      </aside>
+
+      <main class="main">
+        <div class="toolbar main-toolbar">
+          <label>
+            末尾行数
+            <input type="number" id="tail-lines" value="200" min="1" max="50000" />
+          </label>
+          <button type="button" id="btn-tail">读取末尾</button>
+          <span class="sep">|</span>
+          <label>
+            起始行
+            <input type="number" id="page-offset" value="0" min="0" />
+          </label>
+          <label>
+            行数
+            <input type="number" id="page-limit" value="500" min="1" max="10000" />
+          </label>
+          <button type="button" id="btn-page">分页读取</button>
+        </div>
+        <p id="status" class="status muted"></p>
+        <div id="log-summary" class="log-summary" aria-label="当前视图分类统计"></div>
+        <div id="log-view" class="log-view" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
